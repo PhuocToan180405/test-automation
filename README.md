@@ -115,7 +115,13 @@ Xem chi tiết 9 lỗi thật (kèm ảnh chụp bằng chứng trong `docs/scre
 
 ## 5. Ảnh CI và Trace Viewer
 
-*(Chờ đẩy lên GitHub Actions chạy xong lần đầu để bổ sung ảnh chụp thật `docs/screenshots/ci-green.png` và `docs/screenshots/trace-viewer.png` — không chèn link ảnh trống tránh lỗi ảnh vỡ.)*
+### GitHub Actions CI (3 trình duyệt xanh + job BUGGY chạy regression)
+
+![CI Green](docs/screenshots/ci-green.png)
+
+### Playwright Trace Viewer (bằng chứng lỗi từ artifact `report-buggy`)
+
+![Trace Viewer](docs/screenshots/trace-viewer.png)
 
 ## 6. Sử dụng AI
 
