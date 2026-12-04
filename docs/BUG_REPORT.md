@@ -3,7 +3,7 @@
 A defect counts when: green on PROD, red on BUGGY, evidence attached (trace or screenshot),
 and you can say what was expected and what happened. Several red tests from one defect = one bug.
 
-Run: `BASE_URL=https://with-bugs.practicesoftwaretesting.com API_URL=https://api-with-bugs.practicesoftwaretesting.com ROUTE_PREFIX=/# pytest -n 4 --tracing retain-on-failure --screenshot only-on-failure --html=report-buggy.html --self-contained-html`, 2026-12-05 (result: `16 failed, 19 passed, 1 error` on BUGGY; `36 passed` on PROD).
+Run: https://github.com/PhuocToan180405/test-automation/actions/runs/47406865031 (artifact `report-buggy`) & local `BASE_URL=https://with-bugs.practicesoftwaretesting.com API_URL=https://api-with-bugs.practicesoftwaretesting.com ROUTE_PREFIX=/# pytest -n 4 --tracing retain-on-failure --screenshot only-on-failure --html=report-buggy.html --self-contained-html`, 2026-12-05, commit `ca7a075` (both CI and local produced identical `16 failed, 19 passed, 1 error` on BUGGY; green on PROD).
 
 | Code | Feature | Title | Severity | Detected by |
 |---|---|---|---|---|

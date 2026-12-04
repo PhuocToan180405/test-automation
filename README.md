@@ -73,7 +73,7 @@ pytest -n 4 --tracing retain-on-failure --screenshot only-on-failure --html=repo
 | CI, job `test` | `-n 2 --reruns 1` | GitHub runner có 2 nhân CPU. Chạy lại tối đa 1 lần để vượt nhiễu mạng tạm thời; đỏ cả 2 lần là lỗi thật. |
 | CI, job `buggy` | `-n 2`, không rerun | Lỗi thật trên BUGGY không tự hết khi chạy lại, bỏ rerun giúp giảm thời gian CI. |
 
-## 3. Bảng Test Case (31 hàm / 36 lượt chạy)
+## 3. Bảng Test Case (32 hàm / 37 lượt chạy)
 
 | ID | Chức năng | Mô tả | Các bước | Input data | Kết quả mong đợi |
 |---|---|---|---|---|---|
@@ -90,10 +90,11 @@ pytest -n 4 --tracing retain-on-failure --screenshot only-on-failure --html=repo
 | TC-UI-11 | Xác thực | `test_login_unknown_email_shows_invalid_credentials` | Mở trang Login → đăng nhập email không tồn tại | `"nobody-here@example.com"` | Báo `"Invalid email or password"`, URL giữ ở `/auth/login` |
 | TC-UI-12 | Xác thực | `test_login_empty_form_shows_required_errors` | Mở trang Login → để trống → bấm Login | Email/Password rỗng | Hiện `"Email is required"` và `"Password is required"` |
 | TC-UI-13 | Liên hệ | `test_contact_empty_form_shows_required_errors` | Mở trang Contact → để trống → bấm Send | Form rỗng | Báo lỗi gồm `"Subject is required"` và `"Message is required"` |
-| TC-UI-14 | Tải tệp lên | `test_contact_attachment_with_content_is_rejected` | Điền hợp lệ form Contact → đính kèm tệp `.txt` có nội dung → Send | `note.txt` (`"not empty"`) | Báo đúng 1 lỗi `"File should be empty."` |
-| TC-UI-15 | Tài khoản | `test_account_logged_in_user_sees_own_name` | Mở `/account` bằng `logged_in_page` (`storage_state`) | Tài khoản `test_user` | Tiêu đề `"My account"`, menu hiển thị `"QA Bot"` |
-| TC-UI-16 | Điều hướng | `test_header_labels_are_spelled_correctly` | Mở trang chủ → kiểm tra nhãn Contact và Search | N/A | Link menu đọc `"Contact"`, nút tìm kiếm đọc `"Search"` |
-| TC-UI-17 | Tab mới | `test_footer_github_link_opens_in_new_tab` | Mở trang chủ → bấm link GitHub ở footer | Link GitHub | Tab mới mở repo Toolshop trên GitHub, tab gốc vẫn giữ shop |
+| TC-UI-14 | Liên hệ | `test_contact_without_subject_shows_subject_required` | Mở trang Contact → điền đủ trừ Subject → bấm Send | Họ tên, email, message hợp lệ, bỏ trống Subject | Báo đúng 1 lỗi `"Subject is required"` |
+| TC-UI-15 | Tải tệp lên | `test_contact_attachment_with_content_is_rejected` | Điền hợp lệ form Contact → đính kèm tệp `.txt` có nội dung → Send | `note.txt` (`"not empty"`) | Báo đúng 1 lỗi `"File should be empty."` |
+| TC-UI-16 | Tài khoản | `test_account_logged_in_user_sees_own_name` | Mở `/account` bằng `logged_in_page` (`storage_state`) | Tài khoản `test_user` | Tiêu đề `"My account"`, menu hiển thị `"QA Bot"` |
+| TC-UI-17 | Điều hướng | `test_header_labels_are_spelled_correctly` | Mở trang chủ → kiểm tra nhãn Contact và Search | N/A | Link menu đọc `"Contact"`, nút tìm kiếm đọc `"Search"` |
+| TC-UI-18 | Tab mới | `test_footer_github_link_opens_in_new_tab` | Mở trang chủ → bấm link GitHub ở footer | Link GitHub | Tab mới mở repo Toolshop trên GitHub, tab gốc vẫn giữ shop |
 | TC-NET-01 | Route / Chặn ảnh | `test_home_without_images_still_lists_products` | Chặn mọi request ảnh qua `page.route` → mở trang chủ | Regex ảnh (`.png`, `.jpg`...) | Danh sách sản phẩm vẫn hiển thị, có ít nhất 1 ảnh bị chặn |
 | TC-NET-02 | Route / Mock rỗng | `test_home_with_empty_product_list_shows_no_results` | Giả lập API `/products` trả danh sách rỗng → mở trang chủ | `EMPTY_PAGE` (200) | Hiện `"There are no products found."`, 0 sản phẩm |
 | TC-NET-03 | Route / Mock 500 | `test_home_when_product_api_fails_page_stays_usable` | Giả lập API `/products` trả 500 → mở trang chủ | HTTP 500 `{}` | 0 sản phẩm, ô tìm kiếm vẫn nhập được |
@@ -125,6 +126,6 @@ Xem chi tiết 9 lỗi thật (kèm ảnh chụp bằng chứng trong `docs/scre
 
 ## 6. Sử dụng AI
 
-| Phạm vi | Công cụ | Ghi chú kiểm soát chất lượng |
-|---|---|---|
-| Dựng cấu trúc repo, chuyển đổi test từ bài giải `toolshop-practice` (`bai-giai`), viết test mới (bộ lọc, thanh trượt, tab mới, login API), CI workflow, phân loại kết quả BUGGY và tài liệu | Antigravity | Toàn bộ test được chạy thật trên PROD (`36 passed`) và BUGGY (`16 failed, 19 passed, 1 error`). Mọi kết quả `Actual` và ảnh bằng chứng trong `docs/BUG_REPORT.md` đều trích trực tiếp từ output pytest, `report-buggy.html`, và `test-results/`. |
+| Test | Công cụ | AI viết gì | Sai ở đâu | Nhóm sửa thành | Commit |
+|---|---|---|---|---|---|
+| `test_contact_without_subject_shows_subject_required` | Antigravity | Bản nháp test kiểm tra bỏ trống trường Subject ở trang Contact | Viết trực tiếp locator (`page.get_by_test_id`, `page.locator`) trong file test thay vì dùng `ContactPage`; dùng `page.wait_for_timeout(1000)`; assertion lỏng chỉ kiểm `to_be_visible()`; thiếu docstring 3 ý (`Goal`, `Precondition`, `Expected`); bỏ qua `route_prefix` nên hỏng trên BUGGY | Chuyển sang dùng `ContactPage(page).open()` và các thuộc tính trong `pages/contact_page.py`, bỏ `wait_for_timeout`, siết assertion thành `expect(contact.errors).to_have_text(["Subject is required"])`, bổ sung đủ docstring 3 ý | `5f02e72` (AI draft), `1443e15` (sửa) |
